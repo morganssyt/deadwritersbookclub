@@ -167,7 +167,7 @@
             <p>Six to eight people per call, so everyone gets to speak.</p>
           </li>
           <li class="reveal">
-            <h3>About 75 minutes</h3>
+            <h3>60 to 75 minutes</h3>
             <p>Online, in English, from wherever your armchair happens to be.</p>
           </li>
         </ul>
@@ -176,18 +176,29 @@
 
     <!-- ===================== 5. ABOUT THE HOST ===================== -->
     <section class="band" id="host" aria-labelledby="host-title">
-      <div class="wrap narrow reveal">
-        <h2 id="host-title">Your host</h2>
+      <div class="wrap">
+        <h2 id="host-title" class="reveal">Your host</h2>
+        <div class="host">
+          <figure class="portrait host-photo reveal">
+            <picture>
+              <!-- ✏️ EDIT: host photo is images/host.jpg (+ .webp), 720 × 960 px -->
+              <source srcset="images/host.webp" type="image/webp">
+              <img src="images/host.jpg" width="720" height="960" loading="lazy" decoding="async"
+                   alt="Morgan on a leather sofa, holding a small fluffy dog.">
+            </picture>
+          </figure>
 
-        <!-- ============================================================
-             ✏️ EDIT: ABOUT THE HOST (Morgan's own words)
-             ============================================================ -->
-        <div class="about">
-          <p>I’m Morgan, an Italian teacher and writer living on the Ligurian coast.</p>
-          <p>I started this club because the books that changed me were never meant to be read alone. Can’t wait to discuss the next title with you.</p>
+          <div class="host-text reveal">
+            <!-- ============================================================
+                 ✏️ EDIT: ABOUT THE HOST (Morgan's own words)
+                 ============================================================ -->
+            <div class="about">
+              <p>I’m Morgan, an Italian teacher and writer living on the Ligurian coast.</p>
+              <p>I started this club because the books that changed me were never meant to be read alone. Can’t wait to discuss the next title with you.</p>
+            </div>
+            <p class="signature" aria-label="Signed, Morgan">Morgan</p>
+          </div>
         </div>
-
-        <p class="signature" aria-label="Signed, Morgan">Morgan</p>
       </div>
     </section>
 

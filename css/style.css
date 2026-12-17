@@ -210,6 +210,8 @@ p { margin: 0 0 1em; }
 .perks p { color: var(--muted); margin: 0; }
 
 /* ---------- 5. Host ---------- */
+.host { display: grid; gap: 2rem; align-items: center; max-width: 900px; margin: 2.5rem auto 0; }
+.host-photo { max-width: 300px; }
 .about p { font-size: 1.25rem; }
 .signature {
   font: italic 400 2.8rem/1 var(--body);
@@ -298,6 +300,7 @@ textarea { resize: vertical; }
   .kicker { margin-bottom: .6rem; }
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
   .month { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; }
+  .host { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 3.5rem; }
   .perks { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
   .perks li { border-bottom: 0; padding: 2rem 1.5rem; }
   .perks li + li { border-left: 1px solid var(--line); }
@@ -312,3 +315,4 @@ textarea { resize: vertical; }
 
 /* Sections focused by in-page links: no focus ring around the whole block */
 [tabindex="-1"]:focus { outline: none; }
+.host-photo img { filter: grayscale(var(--desat)) brightness(.95); }
