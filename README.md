@@ -19,7 +19,7 @@ In `index.html` cerca **`✏️ EDIT`** per trovare tutti i punti modificabili.
 
 | Cosa | Dove |
 |---|---|
-| **ID del modulo Formspree** | `index.html`, sostituisci `YOUR_FORM_ID` nell'attributo `action` del form |
+| ID del modulo Formspree (`moewnqva`) | `index.html`, attributo `action` del form |
 | Libro del mese, autore, pagine, descrizione | `index.html`, sezione "3. THIS MONTH" |
 | Data della discussione | `index.html`, riga con "End of January 2027 · date to be announced" |
 | Prezzo e formato | `index.html`, sezione "4. MEMBERSHIP" |
