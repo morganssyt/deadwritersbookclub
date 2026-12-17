@@ -1,0 +1,305 @@
+/* =============================================================
+   Dead Writers Book Club — styles
+   ✏️ EDIT: colours and fonts live in the variables just below.
+   ============================================================= */
+:root {
+  --bg: #0e0e0e;          /* near-black background */
+  --bg-alt: #151412;      /* slightly warmer band */
+  --ink: #ece8e1;         /* off-white text */
+  --muted: #b5afa5;       /* secondary text (contrast ≥ 8:1 on --bg) */
+  --gold: #b89a64;        /* muted dark-gold accent */
+  --gold-soft: rgba(184, 154, 100, .35);
+  --line: rgba(236, 232, 225, .14);
+  --head: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  --wrap: 1120px;
+  --slow: 1.2s cubic-bezier(.2, .6, .2, 1);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.1875rem/1.6 var(--body); /* 19px: Garamond runs small */
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-color: var(--gold); text-underline-offset: .2em; }
+a:hover { color: var(--gold); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+h1, h2, h3 {
+  font-family: var(--head);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  line-height: 1.2;
+  margin: 0 0 .8em;
+}
+h2 { font-size: clamp(1.5rem, 1.1rem + 2vw, 2.4rem); text-align: center; }
+h2::after {               /* small gold rule under section titles */
+  content: ""; display: block; width: 48px; height: 1px;
+  background: var(--gold); margin: .7em auto 0;
+}
+h3 { font-size: 1.05rem; letter-spacing: .12em; }
+p { margin: 0 0 1em; }
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--ink); color: var(--bg); padding: .6rem 1rem;
+}
+.skip:focus { top: 1rem; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; position: relative; }
+.narrow { max-width: 680px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  min-height: 48px;
+  padding: .85rem 2rem;
+  font: 500 .85rem/1.4 var(--head);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--bg);
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  cursor: pointer;
+  transition: background .4s, color .4s;
+}
+.btn:hover { background: transparent; color: var(--gold); }
+.btn-ghost { background: transparent; color: var(--gold); }
+.btn-ghost:hover { background: var(--gold); color: var(--bg); }
+
+/* ---------- Header ---------- */
+.top {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .6rem 1rem;
+  background: linear-gradient(rgba(14,14,14,.85), rgba(14,14,14,0));
+  transition: background .6s;
+}
+.top.scrolled { background: rgba(14,14,14,.94); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+.mono { width: 40px; height: 40px; flex: none; }
+.brand-name {
+  font: 500 .72rem var(--head); letter-spacing: .22em; text-transform: uppercase;
+  display: none;
+}
+.top ul { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+.top li:not(:last-child) { display: none; }
+.top nav a {
+  display: inline-block; padding: .6rem .7rem;
+  font: 500 .72rem var(--head); letter-spacing: .18em; text-transform: uppercase;
+  text-decoration: none;
+}
+.nav-cta { border: 1px solid var(--gold-soft); color: var(--gold); }
+
+/* ---------- Shared image treatment ----------
+   Every painting: desaturated, darkened, with a gradient so text stays readable. */
+.bg, .portrait picture { position: relative; display: block; overflow: hidden; }
+.bg { position: absolute; inset: 0; z-index: 0; }
+.bg img, .portrait img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(.9) contrast(1.05) brightness(.8);
+}
+.bg::after, .portrait picture::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+}
+.bg::after {
+  background:
+    linear-gradient(to bottom, rgba(14,14,14,.55) 0%, rgba(14,14,14,.82) 55%, var(--bg) 100%);
+}
+.portrait picture::after {
+  background: linear-gradient(to bottom, rgba(14,14,14,0) 55%, rgba(14,14,14,.6) 100%);
+}
+
+/* ---------- 1. Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center;
+  text-align: center;
+  padding: 6rem 1.25rem 4rem;
+  overflow: hidden;
+}
+.hero .bg img {
+  object-position: 50% 40%;         /* ✏️ move the crop focus if needed */
+  animation: slowzoom 30s ease-out forwards;
+}
+.hero .bg::after {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(14,14,14,.35), rgba(14,14,14,.8) 75%),
+    linear-gradient(to bottom, rgba(14,14,14,.3), rgba(14,14,14,.2) 60%, var(--bg));
+}
+@keyframes slowzoom { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+.hero-inner { position: relative; z-index: 1; width: 100%; max-width: 46rem; animation: fadein 2s ease-out both; }
+.kicker {
+  font-style: italic; color: var(--muted); font-size: 1.1rem; margin-bottom: 1.2rem;
+}
+.hero h1 {
+  font-size: clamp(1.7rem, .6rem + 5.6vw, 4.6rem);
+  letter-spacing: .1em;
+  line-height: 1.05;
+  margin-bottom: .45em;
+  text-shadow: 0 2px 24px rgba(0,0,0,.6);
+}
+.hero h1 span {
+  display: block;
+  font-size: .42em; letter-spacing: .5em; margin-top: .7em; color: var(--gold);
+  padding-left: .5em; /* balances the trailing letter-spacing */
+}
+.tagline {
+  font-size: clamp(1.2rem, 1rem + 1vw, 1.5rem);
+  font-style: italic;
+  margin: 0 auto 2.2rem; max-width: 30ch;
+}
+@keyframes fadein { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Bands ---------- */
+.band { position: relative; padding: clamp(4.5rem, 10vw, 8rem) 0; }
+.band-alt { background: var(--bg-alt); }
+.has-bg { overflow: hidden; }
+.has-bg .bg::after {
+  background: linear-gradient(to bottom, var(--bg) 0%, rgba(14,14,14,.82) 25%, rgba(14,14,14,.85) 75%, var(--bg) 100%);
+}
+
+/* ---------- 2. Steps ---------- */
+.steps {
+  list-style: none; margin: 3rem 0 0; padding: 0;
+  display: grid; gap: 2.75rem;
+}
+.steps li { text-align: center; max-width: 24rem; margin: 0 auto; }
+.num {
+  display: block; font: 400 1.9rem var(--head); color: var(--gold); margin-bottom: .6rem;
+}
+.steps p { color: var(--muted); }
+
+/* ---------- 3. This month ---------- */
+.month { display: grid; gap: 2.5rem; align-items: center; }
+.portrait { margin: 0 auto; max-width: 380px; width: 100%; }
+.portrait picture { aspect-ratio: 3 / 4; border: 1px solid var(--line); }
+.portrait figcaption { font-size: .95rem; font-style: italic; color: var(--muted); margin-top: .7rem; text-align: center; }
+.eyebrow-title { text-align: left; font-size: .9rem; letter-spacing: .3em; color: var(--gold); }
+.eyebrow-title::after { margin-left: 0; }
+.book-title { font: 500 clamp(2rem, 1.4rem + 3vw, 3.2rem)/1.1 var(--head); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 .3em; }
+.book-title cite { font-style: normal; }
+.book-author { font-style: italic; font-size: 1.35rem; color: var(--muted); margin-bottom: 1.6rem; }
+.facts { margin: 0 0 1.6rem; border-top: 1px solid var(--line); }
+.facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.facts dt { font: 500 .75rem/2 var(--head); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.facts dd { margin: 0; }
+.month-text .btn { margin-top: .6rem; }
+
+/* ---------- 4. Membership ---------- */
+.price { text-align: center; margin: 2.5rem 0 3rem; }
+.amount { font: 400 clamp(4rem, 3rem + 6vw, 6.5rem)/1 var(--head); color: var(--gold); margin: 0; }
+.per { font: 500 .85rem var(--head); letter-spacing: .3em; text-transform: uppercase; margin: .6rem 0 .5rem; }
+.price-note { font-style: italic; color: var(--muted); }
+.perks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.perks li { padding: 1.6rem 0; border-bottom: 1px solid var(--line); text-align: center; }
+.perks h3 { margin-bottom: .5em; }
+.perks p { color: var(--muted); margin: 0; }
+
+/* ---------- 5. Host ---------- */
+.about p { font-size: 1.25rem; }
+.signature {
+  font: italic 400 2.8rem/1 var(--body);
+  color: var(--gold);
+  text-align: right;
+  margin: 1.5rem 0 0;
+  letter-spacing: .02em;
+}
+.signature::before { content: "— "; color: var(--muted); font-size: .6em; vertical-align: middle; }
+.signature.small { font-size: 2rem; }
+
+/* ---------- 6. FAQ ---------- */
+.faq { border-top: 1px solid var(--line); margin-top: 2.5rem; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  list-style: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.15rem 0; min-height: 48px;
+  font-size: 1.25rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+"; font: 400 1.4rem var(--head); color: var(--gold);
+  transition: transform .5s;
+}
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { color: var(--muted); padding-bottom: 1rem; margin: 0; }
+
+/* ---------- 7. Form ---------- */
+.lede { text-align: center; color: var(--muted); }
+.join { margin-top: 2.5rem; display: grid; gap: 1.4rem; }
+.field { display: grid; gap: .4rem; }
+.field label, .check label { font-size: 1.05rem; }
+.opt { color: var(--muted); font-style: italic; }
+input[type=text], input[type=email], textarea {
+  width: 100%;
+  font: 400 1.1rem var(--body); /* ≥16px: no zoom on iPhone */
+  color: var(--ink);
+  background: rgba(14,14,14,.7);
+  border: 1px solid rgba(236,232,225,.3);
+  border-radius: 0;
+  padding: .8rem .9rem;
+  min-height: 48px;
+  transition: border-color .4s;
+}
+input::placeholder, textarea::placeholder { color: #8d877e; }
+input:focus, textarea:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 0 1px var(--gold); }
+textarea { resize: vertical; }
+[aria-invalid=true] { border-color: #d98b7a !important; }
+.check { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: start; }
+.check input { width: 22px; height: 22px; margin: .2rem 0 0; accent-color: var(--gold); }
+.form-error { color: #e8a596; margin: 0; }
+.join .btn { justify-self: start; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.success { text-align: center; padding: 3rem 1rem; border: 1px solid var(--gold-soft); margin-top: 2.5rem; background: rgba(14,14,14,.6); }
+.success:focus { outline: none; }
+.success-mark { color: var(--gold); font-size: 1.6rem; margin-bottom: .8rem; }
+.success .signature { text-align: center; }
+.success .signature::before { content: none; }
+
+/* ---------- 8. Footer ---------- */
+.foot {
+  border-top: 1px solid var(--line);
+  padding: 2.5rem 1.25rem 3rem;
+  text-align: center; font-size: 1rem; color: var(--muted);
+}
+.foot p { margin: .4rem 0; }
+.insta { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem; text-decoration: none; color: var(--ink); }
+.insta svg { width: 22px; height: 22px; }
+
+/* ---------- Scroll reveal (only when JS is on) ---------- */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity var(--slow), transform var(--slow); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 560px) {
+  .brand-name { display: inline; }
+}
+@media (min-width: 760px) {
+  .top { padding: .8rem 2rem; }
+  .top li:not(:last-child) { display: list-item; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+  .month { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; }
+  .perks { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  .perks li { border-bottom: 0; padding: 2rem 1.5rem; }
+  .perks li + li { border-left: 1px solid var(--line); }
+}
+
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero .bg img, .hero-inner { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+}

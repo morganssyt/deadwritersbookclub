@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+  <title id="t">Dead Writers Book Club monogram</title>
+  <rect width="120" height="120" fill="#0e0e0e"/>
+  <rect x="6.5" y="6.5" width="107" height="107" fill="none" stroke="#ece8e1" stroke-opacity=".35" stroke-width="1"/>
+  <text x="60" y="73" text-anchor="middle" fill="#ece8e1"
+        font-family="Cinzel, 'Trajan Pro', Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="500" letter-spacing="1">DW</text>
+  <line x1="44" y1="88" x2="76" y2="88" stroke="#ece8e1" stroke-opacity=".5" stroke-width="1"/>
+</svg>
