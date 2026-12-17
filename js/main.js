@@ -1,5 +1,34 @@
 /* Dead Writers Book Club — small enhancements. The site works without JS. */
 (function () {
+  // Always open at the top: ignore a leftover #section in the address
+  // and don't restore the old scroll position on reload.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+  var touched = false;
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { touched = true; }, { once: true, passive: true });
+  });
+  window.addEventListener('load', function () { if (!touched) window.scrollTo(0, 0); });
+
+  // In-page links (menu, "Join the club") scroll without adding #section to the
+  // address, so a copied or shared link always opens at the top.
+  var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var target = a.getAttribute('href') === '#top' ? document.body : document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    var y = target === document.body ? 0
+      : target.getBoundingClientRect().top + window.scrollY - (top ? top.offsetHeight : 0);
+    window.scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' });
+    // keep keyboard and screen-reader users in step with the scroll
+    var focusEl = target === document.body ? document.getElementById('main') : target;
+    if (!focusEl.hasAttribute('tabindex')) focusEl.setAttribute('tabindex', '-1');
+    focusEl.focus({ preventScroll: true });
+  });
+
   // Footer year
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();

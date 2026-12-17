@@ -309,3 +309,6 @@ textarea { resize: vertical; }
   .hero .bg img, .hero-inner { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Sections focused by in-page links: no focus ring around the whole block */
+[tabindex="-1"]:focus { outline: none; }
