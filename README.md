@@ -40,6 +40,6 @@ Per ogni immagine servono **due file con lo stesso nome**: `.jpg` e `.webp`.
 | `bg-how-it-works.jpg` | 1920 × 1080 px, < 250 KB | Sfondo scuro: puoi comprimere molto. |
 | `bg-join.jpg` | 1920 × 1080 px, < 250 KB | Come sopra. |
 
-Il CSS desatura e scurisce già le immagini, quindi puoi caricare i dipinti originali a colori.
+Il CSS scurisce già le immagini per rendere il testo leggibile. Per passare al bianco e nero, in `css/style.css` cambia `--desat: 0` in `--desat: .9`.
 Per creare il `.webp` gratis: https://squoosh.app (apri il JPG, scegli WebP qualità ~75, scarica).
 Se il soggetto del hero viene tagliato male su mobile, modifica `object-position: 50% 40%` in `css/style.css`.
