@@ -123,19 +123,20 @@ p { margin: 0 0 1em; }
 .hero {
   position: relative;
   min-height: 100vh; min-height: 100svh;
-  display: grid; place-items: center;
+  display: grid; place-items: end center; /* text sits low, the candles glow above it */
   text-align: center;
-  padding: 6rem 1.25rem 4rem;
+  padding: 6rem 1.25rem clamp(3rem, 9vh, 6rem);
   overflow: hidden;
 }
 .hero .bg img {
-  object-position: 50% 40%;         /* ✏️ move the crop focus if needed */
+  object-position: 50% 50%;         /* ✏️ move the crop focus if needed */
+  filter: grayscale(.85) contrast(1.12) brightness(1.05); /* the painting is already dark */
   animation: slowzoom 30s ease-out forwards;
 }
 .hero .bg::after {
-  background:
-    radial-gradient(ellipse at 50% 45%, rgba(14,14,14,.35), rgba(14,14,14,.8) 75%),
-    linear-gradient(to bottom, rgba(14,14,14,.3), rgba(14,14,14,.2) 60%, var(--bg));
+  background: linear-gradient(to bottom,
+    rgba(14,14,14,.35) 0%, rgba(14,14,14,.05) 30%,
+    rgba(14,14,14,.6) 58%, rgba(14,14,14,.9) 80%, var(--bg) 100%);
 }
 @keyframes slowzoom { from { transform: scale(1); } to { transform: scale(1.1); } }
 
@@ -276,6 +277,7 @@ textarea { resize: vertical; }
   text-align: center; font-size: 1rem; color: var(--muted);
 }
 .foot p { margin: .4rem 0; }
+.credits { font-size: .85rem; max-width: 40rem; margin: 1.2rem auto 0 !important; color: #8d877e; }
 .insta { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem; text-decoration: none; color: var(--ink); }
 .insta svg { width: 22px; height: 22px; }
 
@@ -290,6 +292,9 @@ textarea { resize: vertical; }
 @media (min-width: 760px) {
   .top { padding: .8rem 2rem; }
   .top li:not(:last-child) { display: list-item; }
+  .hero .bg { inset: -16% 0 0; }   /* lift the candles above the title on wide screens */
+  .hero { padding-bottom: clamp(2.5rem, 6vh, 4rem); }
+  .kicker { margin-bottom: .6rem; }
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
   .month { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; }
   .perks { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
