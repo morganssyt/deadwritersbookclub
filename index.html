@@ -264,6 +264,17 @@
             <label for="f-email">Email</label>
             <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
           </div>
+          <!-- ✏️ EDIT: PHONE (for the WhatsApp group). Remove both "required" to make it optional -->
+          <div class="field">
+            <label for="f-phone">Phone <span class="opt">(for the WhatsApp group)</span></label>
+            <div class="phone">
+              <label for="f-prefix" class="sr-only">Country code</label>
+              <input id="f-prefix" name="phone-prefix" type="tel" inputmode="tel" autocomplete="tel-country-code"
+                     placeholder="+39" pattern="\+?[0-9]{1,4}" maxlength="5" required>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national"
+                     placeholder="333 123 4567" pattern="[0-9 \(\)\-]{5,20}" maxlength="20" required>
+            </div>
+          </div>
           <div class="field">
             <label for="f-tz">Country / time zone</label>
             <input id="f-tz" name="country-timezone" type="text" placeholder="e.g. Italy (CET)" required>

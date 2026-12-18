@@ -86,7 +86,7 @@
           ? 'Please tick the privacy box so I can write back to you.'
           : f.type === 'email' && f.value
             ? 'That email address does not look quite right.'
-            : 'Please fill in: ' + form.querySelector('label[for="' + f.id + '"]').textContent.trim() + '.';
+            : (f.value ? 'Please check: ' : 'Please fill in: ') + form.querySelector('label[for="' + f.id + '"]').textContent.trim() + '.';
         showError(msg, f);
         return;
       }

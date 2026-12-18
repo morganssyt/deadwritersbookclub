@@ -246,7 +246,9 @@ p { margin: 0 0 1em; }
 .field { display: grid; gap: .4rem; }
 .field label, .check label { font-size: 1.05rem; }
 .opt { color: var(--muted); font-style: italic; }
-input[type=text], input[type=email], textarea {
+.phone { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .6rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+input[type=text], input[type=email], input[type=tel], textarea {
   width: 100%;
   font: 400 1.1rem var(--body); /* ≥16px: no zoom on iPhone */
   color: var(--ink);
