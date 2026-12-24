@@ -323,3 +323,22 @@ textarea { resize: vertical; }
 .host-photo picture { border: 0; box-shadow: 0 18px 50px rgba(0,0,0,.55); }
 .host-photo picture::after { content: none; }
 .host-photo img { filter: none; }
+
+/* ---------- Cookie notice ---------- */
+.cookie-notice {
+  position: fixed; z-index: 60; left: 1rem; right: 1rem; bottom: 1rem;
+  max-width: 34rem; margin: 0 auto;
+  padding: 1.2rem 1.4rem;
+  background: rgba(14,14,14,.97);
+  border: 1px solid var(--gold-soft);
+  box-shadow: 0 18px 50px rgba(0,0,0,.6);
+  color: var(--ink); font-size: 1rem; line-height: 1.5;
+}
+.cookie-notice p { margin: 0 0 1rem; }
+.cookie-notice a { color: var(--gold); }
+.cookie-actions { display: flex; gap: .75rem; justify-content: flex-end; flex-wrap: wrap; }
+.cookie-actions .btn { min-height: 44px; padding: .6rem 1.4rem; font-size: .75rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .cookie-notice { animation: cookie-in .6s ease-out; }
+  @keyframes cookie-in { from { opacity: 0; transform: translateY(12px); } }
+}

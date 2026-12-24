@@ -6,6 +6,7 @@ Il modulo d'iscrizione usa **Formspree**.
 ```
 index.html          ← pagina principale (tutti i testi)
 privacy.html        ← privacy policy
+cookies.html        ← cookie policy (il banner è in js/cookies.js)
 vercel.json         ← configurazione Vercel (header di sicurezza, URL puliti)
 favicon.svg, favicon-32.png, apple-touch-icon.png  ← monogramma DW
 css/style.css       ← stile (colori e font nelle variabili in cima)
@@ -27,6 +28,7 @@ In `index.html` cerca **`✏️ EDIT`** per trovare tutti i punti modificabili.
 | Orario tipico delle call | `index.html`, FAQ "What time are the calls?" |
 | Instagram | `index.html`, footer |
 | Dominio (condivisione link) | `index.html`, `<head>`: `og:url`, `og:image`, `canonical` |
+| Cookie policy | `cookies.html`: aggiornala se aggiungi servizi esterni (es. analytics) |
 | Privacy policy | `privacy.html`: aggiorna i dati e la data "Last updated" se cambia qualcosa |
 
 ## Immagini
