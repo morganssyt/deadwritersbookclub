@@ -10,9 +10,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="preload" href="fonts/ebgaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <style>
     .legal { padding: 7rem 0 4rem; }
@@ -43,7 +42,7 @@
     <div class="wrap narrow">
 
       <h1>Privacy policy</h1>
-      <p class="updated">Last updated: 19 December 2026</p>
+      <p class="updated">Last updated: 24 December 2026</p>
 
       <h2>Who is responsible for your data</h2>
       <p>The data controller is Morgan Germinario, Imperia, Italy, who runs Dead Writers Book Club as a private individual. You can reach me at <a href="mailto:morganssyt@gmail.com">morganssyt@gmail.com</a>.</p>
@@ -68,7 +67,6 @@
       <p>To run the club I rely on a few providers, who process data on my behalf or under their own privacy policies:</p>
       <ul>
         <li><strong>Vercel</strong> (website hosting) and <strong>Formspree</strong> (receives the sign-up form and forwards it to me by email). Both are based in the United States; transfers are covered by the EU–US Data Privacy Framework and/or the European Commission's Standard Contractual Clauses.</li>
-        <li><strong>Google Fonts</strong>, which serves the typefaces on this site; your browser connects to Google's servers to load them, which shares your IP address with Google.</li>
         <li><strong>Revolut</strong>, when you pay for a book. I see your name and the payment, but never your card details.</li>
         <li><strong>Google Meet</strong> (Google), for the live video discussions. You join through a link I send you; Google processes the data needed to run the call under its own privacy policy.</li>
         <li><strong>Gmail</strong> (Google), where I receive the sign-up forms and any email you send me.</li>
@@ -91,6 +89,5 @@
     <p>© <span id="year">2026</span> Dead Writers Book Club</p>
   </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear()</script>
-  <script src="js/cookies.js" defer></script>
 </body>
 </html>

@@ -31,10 +31,8 @@
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- Fonts: Cinzel (headings) + EB Garamond (body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="preload" href="fonts/ebgaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Load the hero image first: it is the first thing people see -->
   <link rel="preload" as="image" href="images/hero.webp" type="image/webp" fetchpriority="high">
@@ -320,6 +318,5 @@
   </footer>
 
   <script src="js/main.js" defer></script>
-  <script src="js/cookies.js" defer></script>
 </body>
 </html>

@@ -2,6 +2,14 @@
    Dead Writers Book Club — styles
    ✏️ EDIT: colours and fonts live in the variables just below.
    ============================================================= */
+/* ---------- Fonts (self-hosted, SIL Open Font License; no requests to Google) ---------- */
+@font-face { font-family: "Cinzel"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/cinzel-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("../fonts/ebgaramond-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/ebgaramond-italic-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cinzel"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/cinzel-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("../fonts/ebgaramond-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/ebgaramond-italic-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
 :root {
   --bg: #0e0e0e;          /* near-black background */
   --bg-alt: #151412;      /* slightly warmer band */
@@ -323,22 +331,3 @@ textarea { resize: vertical; }
 .host-photo picture { border: 0; box-shadow: 0 18px 50px rgba(0,0,0,.55); }
 .host-photo picture::after { content: none; }
 .host-photo img { filter: none; }
-
-/* ---------- Cookie notice ---------- */
-.cookie-notice {
-  position: fixed; z-index: 60; left: 1rem; right: 1rem; bottom: 1rem;
-  max-width: 34rem; margin: 0 auto;
-  padding: 1.2rem 1.4rem;
-  background: rgba(14,14,14,.97);
-  border: 1px solid var(--gold-soft);
-  box-shadow: 0 18px 50px rgba(0,0,0,.6);
-  color: var(--ink); font-size: 1rem; line-height: 1.5;
-}
-.cookie-notice p { margin: 0 0 1rem; }
-.cookie-notice a { color: var(--gold); }
-.cookie-actions { display: flex; gap: .75rem; justify-content: flex-end; flex-wrap: wrap; }
-.cookie-actions .btn { min-height: 44px; padding: .6rem 1.4rem; font-size: .75rem; }
-@media (prefers-reduced-motion: no-preference) {
-  .cookie-notice { animation: cookie-in .6s ease-out; }
-  @keyframes cookie-in { from { opacity: 0; transform: translateY(12px); } }
-}
